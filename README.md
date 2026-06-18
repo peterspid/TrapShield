@@ -1,8 +1,40 @@
-# TrapShield AI
+<p align="center">
+  <img src="./public/icon-192.png" width="96" alt="TrapShield AI logo" />
+</p>
+
+<h1 align="center">TrapShield AI</h1>
+
+<p align="center">
+  Crypto breakout-risk workbench for spotting liquidity traps, unsafe execution conditions, and stale on-chain context before a trader enters.
+</p>
+
+<p align="center">
+  <a href="https://trapshield-ai.vercel.app">Live App</a>
+  ·
+  <a href="https://youtu.be/QgtQytEX9Ok">Demo Video</a>
+  ·
+  <a href="./PROJECT.md">Project Brief</a>
+</p>
 
 TrapShield AI is a crypto risk workbench for detecting fake breakouts, liquidity traps, and unsafe execution conditions before a trader enters a position.
 
 It does not issue simple buy or sell calls. The app behaves like a risk analyst: it reads live CoinMarketCap market data, scores breakout quality, explains the risk drivers, checks on-chain contract state through RPC, and creates a wallet-signable risk attestation.
+
+![TrapShield AI social preview](./public/og.svg)
+
+## Demo
+
+Watch the product walkthrough:
+
+```text
+https://youtu.be/QgtQytEX9Ok
+```
+
+Production app:
+
+```text
+https://trapshield-ai.vercel.app
+```
 
 ## What The App Does
 
@@ -10,6 +42,15 @@ It does not issue simple buy or sell calls. The app behaves like a risk analyst:
 - **Scanner**: filters a live CoinMarketCap asset universe by symbol/name and TrapShield risk class.
 - **Analyzer**: generates an explainable risk report for a symbol using live CMC quotes, market sentiment, feature scoring, and OpenAI reasoning.
 - **On-chain Guard**: reads live RPC chain state, connects a browser wallet, probes EVM token bytecode and ERC-20 metadata, requests CMC DEX token/pool/security context, and creates a signable TrapShield attestation.
+
+## Product Surfaces
+
+| Surface | Purpose | Main signal |
+| --- | --- | --- |
+| Dashboard | Snapshot of broad market pressure and lead asset conditions | Market cap, volume, BTC dominance, Fear & Greed, trap watchlist |
+| Scanner | Live asset universe sorted by TrapShield risk | Breakout score, trap score, risk class |
+| Analyzer | Single-symbol explainable report | Signal, probabilities, zones, feature-level reasoning |
+| On-chain Guard | Wallet/RPC/token inspection and report attestation | Chain state, contract probe, signable attestation hash |
 
 ## Core Outputs
 
@@ -26,6 +67,16 @@ For each analyzed asset, TrapShield returns:
 - Deterministic fallback reasoning when OpenAI is unavailable
 - Server verification hash used by the attestation endpoint
 - 15-minute attestation freshness window for wallet-bound reports
+
+## Tech Stack
+
+- **Framework**: Next.js App Router, React, TypeScript
+- **UI**: Tailwind CSS v4 tokens, Lucide icons, Recharts
+- **Validation**: Zod request schemas on API routes
+- **Market data**: CoinMarketCap Pro API
+- **AI reasoning**: OpenAI Responses API with structured JSON output and deterministic fallback
+- **On-chain checks**: JSON-RPC calls for chain status, bytecode, and ERC-20 metadata
+- **Deployment**: Vercel production deployment
 
 ## Architecture
 
@@ -53,6 +104,16 @@ Next.js App Router
         |-- Ethereum RPC chain and token probe
 ```
 
+## Brand Assets
+
+| Asset | File |
+| --- | --- |
+| Favicon | `public/favicon.svg` |
+| App icon | `public/icon-192.png`, `public/icon-512.png` |
+| Apple touch icon | `public/apple-touch-icon.png` |
+| Open Graph preview | `public/og.svg` |
+| Web manifest | `public/site.webmanifest` |
+
 ## Data Flow
 
 1. The frontend requests market data from the app’s own API routes.
@@ -63,6 +124,14 @@ Next.js App Router
 6. The on-chain guard reads RPC chain ID, latest block, gas price, deployed bytecode, and ERC-20 metadata.
 7. The analyzer seals the report with a dedicated server-side attestation secret.
 8. The attestation endpoint verifies the seal, rejects stale reports, binds the payload to the wallet address and live chain block, hashes that context, and returns a wallet-signable message.
+
+## Trust Boundaries
+
+- Provider API keys never leave server-side routes.
+- Browser code only sees `NEXT_PUBLIC_*` values and wallet-provider requests.
+- Analyzer reports are sealed with `TRAPSHIELD_ATTESTATION_SECRET`.
+- Attestations require a connected wallet address and a fresh sealed report.
+- In-memory rate limits protect local/serverless instances; production should still use an edge or platform limiter for high-volume traffic.
 
 ## On-chain Behavior
 

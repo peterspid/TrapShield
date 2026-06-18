@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Blocks, Crosshair, Menu, Radar, ShieldCheck } from "lucide-react";
+import { Activity, Blocks, Crosshair, ExternalLink, Menu, PlayCircle, Radar, ShieldCheck } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: Activity },
@@ -55,12 +55,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
       <main className="app-main">{children}</main>
       <footer className="foot-stmt">
-        <p className="foot-stmt__line">Do not be the liquidity that confirms someone else&apos;s exit.</p>
+        <div className="foot-stmt__grid">
+          <div className="foot-stmt__brand">
+            <span className="wordmark">
+              <ShieldCheck size={16} aria-hidden="true" />
+              TrapShield AI
+            </span>
+            <p className="foot-stmt__line">Do not be the liquidity that confirms someone else&apos;s exit.</p>
+          </div>
+
+          <div className="foot-stmt__links" aria-label="Footer links">
+            <Link href="/scanner">Scanner</Link>
+            <Link href="/analyze">Analyzer</Link>
+            <Link href="/on-chain">On-chain guard</Link>
+            <a href="https://youtu.be/QgtQytEX9Ok" target="_blank" rel="noreferrer">
+              <PlayCircle size={15} aria-hidden="true" />
+              Demo
+            </a>
+            <a href="https://trapshield-ai.vercel.app" target="_blank" rel="noreferrer">
+              <ExternalLink size={15} aria-hidden="true" />
+              Live site
+            </a>
+          </div>
+        </div>
+
         <div className="foot-stmt__meta">
-          <span className="wordmark">
-            <ShieldCheck size={16} aria-hidden="true" />
-            TrapShield AI
-          </span>
+          <span>CMC market data, OpenAI reasoning, live RPC guard.</span>
           <span>Risk research only. Not financial advice or trade execution.</span>
         </div>
       </footer>
